@@ -47,6 +47,31 @@ model = MPGModel(input_dim=checkpoint["input_dim"])
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
 
+@app.get("/predict")
+def predict_example():
+    example_car = CarInput(
+        cylinders=4,
+        displacement=140.0,
+        horsepower=90.0,
+        weight=2264.0,
+        acceleration=15.5,
+        model_year=76,
+        origin=1
+    )
+    result = predict_mpg(example_car)
+    return {
+        "note": "This is a default browser-friendly example prediction. For custom input, use POST /predict or the /docs page.",
+        "example_input": {
+            "cylinders": 4,
+            "displacement": 140.0,
+            "horsepower": 90.0,
+            "weight": 2264.0,
+            "acceleration": 15.5,
+            "model_year": 76,
+            "origin": 1
+        },
+        "result": result
+    }
 @app.get("/")
 def home():
     return {
